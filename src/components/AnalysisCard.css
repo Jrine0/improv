@@ -1,0 +1,80 @@
+.analysis-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.analysis-card:hover {
+  border-color: var(--glass-border-hover);
+}
+
+.analysis-card--expanded {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.analysis-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-4);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.analysis-card__header:hover {
+  background: var(--glass-bg);
+}
+
+.analysis-card__header--static {
+  cursor: default;
+}
+
+.analysis-card__header--static:hover {
+  background: transparent;
+}
+
+.analysis-card__title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.analysis-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-md);
+  color: white;
+}
+
+.analysis-card__title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.analysis-card__chevron {
+  color: var(--text-tertiary);
+  transition: transform var(--transition-base);
+}
+
+.analysis-card__chevron--up {
+  transform: rotate(180deg);
+}
+
+.analysis-card__content {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+/* Simple variant without header button */
+.analysis-card--simple .analysis-card__content {
+  padding-top: var(--space-2);
+}

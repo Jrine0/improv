@@ -1,0 +1,21 @@
+.waveform-container {
+  width: 100%;
+  height: 100px;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.waveform-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .waveform-container {
+    height: 80px;
+  }
+}

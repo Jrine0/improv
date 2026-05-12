@@ -1,0 +1,209 @@
+.recorder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(12px);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.recorder__waveform-wrapper {
+  width: 100%;
+  position: relative;
+}
+
+.recorder__timer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--text-secondary);
+  z-index: 1;
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+}
+
+.recorder__timer--active {
+  color: var(--error);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.recorder__error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--error-bg);
+  border: 1px solid var(--error);
+  border-radius: var(--radius-md);
+  color: var(--error);
+  font-size: var(--text-sm);
+}
+
+.recorder__help {
+  padding: var(--space-4);
+  background: var(--warning-bg);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.recorder__help p {
+  color: var(--warning);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-2);
+}
+
+.recorder__help p:last-child {
+  margin-bottom: 0;
+  color: var(--text-secondary);
+}
+
+.recorder__controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.recorder__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.recorder__button--record {
+  width: 80px;
+  height: 80px;
+  background: var(--gradient-primary);
+  border: none;
+  color: white;
+  box-shadow: 0 0 0 0 var(--accent-glow);
+}
+
+.recorder__button--record:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-glow);
+}
+
+.recorder__button--record:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.recorder__button--stop {
+  background: var(--error);
+  animation: glow 2s ease-in-out infinite;
+}
+
+.recorder__button--stop:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+.recorder__button--error {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.recorder__button-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.recorder__pulse {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--error);
+  border-radius: 50%;
+  animation: ripple 1.5s ease-out infinite;
+}
+
+.recorder__button--reset {
+  padding: var(--space-2) var(--space-4);
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  width: auto;
+  height: auto;
+}
+
+.recorder__button--reset:hover {
+  background: var(--glass-bg);
+  border-color: var(--text-tertiary);
+  color: var(--text-primary);
+}
+
+.recorder__status {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.recorder__mode-hint {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.6);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .recorder {
+    padding: var(--space-6);
+  }
+
+  .recorder__button--record {
+    width: 72px;
+    height: 72px;
+  }
+
+  .recorder__button-inner svg {
+    width: 20px;
+    height: 20px;
+  }
+}
